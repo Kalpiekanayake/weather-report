@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      padding: 20px;
+      background-color: #f0f8ff;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    ul {
+      list-style-type: square;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="title"></h2>
+  <p id="temperature"></p>
+  <p id="condition"></p>
+  <h3>3-Day Forecast:</h3>
+  <ul id="forecast"></ul>
+
+  <script>
+    // JSON object stored in JavaScript variable
+    let weather = {
+      "city": "Colombo",
+      "country": "Sri Lanka",
+      "temperature": 30,
+      "condition": "Sunny",
+      "forecast": ["Rainy", "Cloudy", "Sunny"]
+    };
+
+    // Display details
+    document.getElementById("title").innerText = 
+      "Weather Report for " + weather.city + ", " + weather.country;
+
+    document.getElementById("temperature").innerText = 
+      "Temperature: " + weather.temperature + "°C";
+
+    document.getElementById("condition").innerText = 
+      "Condition: " + weather.condition;
+
+    // Display forecast
+    let forecastList = document.getElementById("forecast");
+    weather.forecast.forEach(function(day){
+      let li = document.createElement("li");
+      li.innerText = day;
+      forecastList.appendChild(li);
+    });
+  </script>
+</body>
+</html>
